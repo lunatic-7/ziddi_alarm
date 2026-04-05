@@ -19,7 +19,7 @@ export const askPermission = async () => {
 };
 
 
-export const invokeNotification = () => {
+export const invokeNotification = (hour: number, minute: number) => {
     // Second, call scheduleNotificationAsync()
     Notifications.scheduleNotificationAsync({
         content: {
@@ -27,13 +27,13 @@ export const invokeNotification = () => {
             body: "I'm so proud of myself!",
         },
         trigger: {
-            type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,
-            seconds: 10,
-            repeats: true
+            type: Notifications.SchedulableTriggerInputTypes.DAILY,
+            hour: hour,
+            minute: minute
         },
     });
 
-    console.log("Schedule Notification started for 10 seconds");
+    console.log("Schedule Alaram for: ", hour, minute);
 }
 
 
