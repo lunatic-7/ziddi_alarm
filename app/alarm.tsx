@@ -1,13 +1,25 @@
 import { cancelAllNotifications } from "@/services/notificationService";
 import { useNavigation, useRouter } from "expo-router";
 import { useEffect } from "react";
-import { Button, StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
+
+import CameraCapture from "./cameraCapture";
 
 
 const Alarm = () => {
 
     const navigation = useNavigation()
     const router = useRouter()
+
+    // When Alarm Stop Button Click move to home screen and cancel all alarms
+    const onStopAlarm = () => {
+        cancelAllNotifications();
+        router.push("/");
+    }
+
+    const onCaptureUri = (uri : string | null) => {
+        if (uri) onStopAlarm();
+    }
 
     // Prevent back button go back
     useEffect(() => {
@@ -18,24 +30,16 @@ const Alarm = () => {
             }
         });
     }, []);
-
-    const onStopAlarm = () => {
-        cancelAllNotifications();
-        router.push("/");
-    }
-
+    
     return (
-        <View style={style.main_container}>
-            <Text style={style.warning_heading}>Take your medicine!</Text>
-            <Button
-                title="Go Back"
-                onPress={onStopAlarm}
-            />
+        <View style={styles.main_container}>
+            <Text style={styles.warning_heading}>Take your medicine!</Text>
+            <CameraCapture onCaptureUri={onCaptureUri}/>
         </View>
     )
 }
 
-const style = StyleSheet.create({
+const styles = StyleSheet.create({
     main_container: {
         flex: 1,
         justifyContent: "center",
@@ -44,7 +48,7 @@ const style = StyleSheet.create({
     warning_heading: {
         fontSize: 30,
         color: "red",
-    }
+    },
 })
 
 export default Alarm;

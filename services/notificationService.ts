@@ -23,8 +23,8 @@ export const invokeNotification = (hour: number, minute: number) => {
     // Second, call scheduleNotificationAsync()
     Notifications.scheduleNotificationAsync({
         content: {
-            title: 'Look at that notification',
-            body: "I'm so proud of myself!",
+            title: 'Dawa kha le na bhai!',
+            body: "Daily ka tera yhi system hai...",
         },
         trigger: {
             type: Notifications.SchedulableTriggerInputTypes.DAILY,
